@@ -32,25 +32,25 @@ Here are some receipts I typically use for my own work:
 ### Regenerate the error corrected reads
 
 ```
-rm -rf 0-rawreads/preads/ # or `mv 0-rawreads/preads/ 0-rawreads/preads_old`
-rm -rf 1-preads_ovl/      # or `mv 1-preads_ovl 1-preads_ovl_old`
-rm -rf 2-asm-falcon       # or `mv 2-asm-falcon 2-asm-falcon_old` 
-fc_run.py fc_run.cfg      
+$ rm -rf 0-rawreads/preads/ # or `mv 0-rawreads/preads/ 0-rawreads/preads_old`
+$ rm -rf 1-preads_ovl/      # or `mv 1-preads_ovl 1-preads_ovl_old`
+$ rm -rf 2-asm-falcon       # or `mv 2-asm-falcon 2-asm-falcon_old` 
+$ fc_run.py fc_run.cfg      
 ```
 
 ### Redo pread overlaps
 
 ```
-rm -rf 1-preads_ovl/      # or `mv 1-preads_ovl 1-preads_ovl_old`
-rm -rf 2-asm-falcon       # or `mv 2-asm-falcon 2-asm-falcon_old` 
-fc_run.py fc_run.cfg      
+$ rm -rf 1-preads_ovl/      # or `mv 1-preads_ovl 1-preads_ovl_old`
+$ rm -rf 2-asm-falcon       # or `mv 2-asm-falcon 2-asm-falcon_old` 
+$ fc_run.py fc_run.cfg      
 ```
 
 ### Redo overlap to graph to contig
 
 ```
-rm -rf 2-asm-falcon       # or `mv 2-asm-falcon 2-asm-falcon_old`
-fc_run.py fc_run.cfg      
+$ rm -rf 2-asm-falcon       # or `mv 2-asm-falcon 2-asm-falcon_old`
+$ fc_run.py fc_run.cfg      
 ```
 For this, I actually typically modify the script `run_falcon_asm.sh`
 inside `2-asm-falcon` especially for testing out different overlap
@@ -63,7 +63,7 @@ filtering parameters of `fc_ovlp_filter.py`
 - get p-read 5'- and 3'- overlap count:
 
 ```
-$fc_ovlp_stats.py --n_core 20 --fofn las.fofn #dump overlap count for las files inside las.fofn using 20 cores, this only work for v0.2.* branch
+$ fc_ovlp_stats.py --n_core 20 --fofn las.fofn #dump overlap count for las files inside las.fofn using 20 cores, this only work for v0.2.* branch
 
 000000000 13329 8 8    
 000000002 10096 2 0    
@@ -75,6 +75,31 @@ The columns are (1) read_identifer (2) length (3) 5'-overlap_count and (4) 3'-ov
 To get a histogram with one line:
 
 ```
-cat ovlp.stats | awk '{print $3}'  | sort -g | uniq -c 
+$ cat ovlp.stats | awk '{print $3}'  | sort -g | uniq -c 
 ```
 Check [overlap-filtering](https://github.com/PacificBiosciences/FALCON/blob/master/doc/falcon_manual.md#overlap-filtering) for understand how it impacts the assembly and get ideas about how to set the parameters for `overlap_filtering_setting` and `fc_ovlp_filter.py`.
+
+- Get some ideas about how many overlapping jobs are finished
+
+```
+$ cd 0-rawreads
+$ ls -d job_* | wc
+     59      59     767
+$ find . -name "job*done"  | wc
+     59      59    1947
+```
+
+59 of 59 overlap jobs are finished in this example.
+
+
+- Memory usage control
+
+You need to check how much memory and number of core in your cluster.
+With `-t 16` for `ovlp_HPCdaligner_option` and `-s 400` for `pa_DBsplit_option`, then it takes 
+about 20Gb to 25Gb per daligner job (for Dec. 2014 daligner code used for Falcon v0.2.*, newer 
+code needs different strategy)  The daligner is hard coded to use 4 threads for now. If you have
+a 48 core blade server, you will need 48/4 * 25Gb = 300Gb RAM to utilize all cores for computation.
+If you don't have that much RAM, you can reduce the chunk size by reducing the number used for `-s`.
+The tradeoff is that you will have more tasks, jobs and files to track.
+
+  
