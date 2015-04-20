@@ -77,6 +77,4 @@ To get a histogram with one line:
 ```
 cat ovlp.stats | awk '{print $3}'  | sort -g | uniq -c 
 ```
-Check 
-https://github.com/PacificBiosciences/FALCON/blob/master/doc/falcon_manual.md#overlap-filtering
-for how to set the parameters for `overlap_filtering_setting` and `fc_ovlp_filter.py`
+Check [overlap-filtering](https://github.com/PacificBiosciences/FALCON/blob/master/doc/falcon_manual.md#overlap-filtering) for understand how it impacts the assembly and get ideas about how to set the parameters for `overlap_filtering_setting` and `fc_ovlp_filter.py`.
