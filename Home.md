@@ -7,7 +7,6 @@
 - Logging for tracking job submission
  
 ## Tips for Restarting Jobs with Falcon
-====================================
 
 Falcon used a [workflow engine](https://github.com/pb-jchin/pypeFLOW) 
 to track dependencies.  For small workflow, one can track all files. 
