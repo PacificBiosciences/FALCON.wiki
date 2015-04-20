@@ -71,7 +71,7 @@ $fc_ovlp_stats.py --n_core 20 --fofn las.fofn #dump overlap count for las files 
 000000004 14689 2 1    
 000000005 13854 0 1    
 ```
-The columns are (1)read_identifer (2)length (3)5'-overlap_count  and (4) 3'-overlap count'.
+The columns are (1) read_identifer (2) length (3) 5'-overlap_count and (4) 3'-overlap count'.
 To get a histogram with one line:
 
 ```
