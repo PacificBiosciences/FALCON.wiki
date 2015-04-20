@@ -57,3 +57,26 @@ inside `2-asm-falcon` especially for testing out different overlap
 filtering parameters of `fc_ovlp_filter.py`
 
  
+
+### Other Tips
+
+- get p-read 5'- and 3'- overlap count:
+
+```
+$fc_ovlp_stats.py --n_core 20 --fofn las.fofn #dump overlap count for las files inside las.fofn using 20 cores, this only work for v0.2.* branch
+
+000000000 13329 8 8    
+000000002 10096 2 0    
+000000003 11647 5 7    
+000000004 14689 2 1    
+000000005 13854 0 1    
+```
+The columns are (1)read_identifer (2)length (3)5'-overlap_count  and (4) 3'-overlap count'.
+To get a histogram with one line:
+
+```
+cat ovlp.stats | awk '{print $3}'  | sort -g | uniq -c 
+```
+Check 
+https://github.com/PacificBiosciences/FALCON/blob/master/doc/falcon_manual.md#overlap-filtering
+for how to set the parameters for `overlap_filtering_setting` and `fc_ovlp_filter.py`
