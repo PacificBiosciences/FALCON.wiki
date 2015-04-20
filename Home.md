@@ -32,24 +32,24 @@ Here are some receipts I typically use for my own work:
 ### Re-generate the error corrected reads
 
 ```
-rm -rf 0-rawreads/preads/ # or mv 0-rawreads/preads/ 0-rawreads/preads_old
-rm -rf 1-preads_ovl/      # or 1-preads_ovl 1-preads_ovl_old
-rm -rf 2-asm-falcon       # or mv 2-asm-falcon 2-asm-falcon_old 
+rm -rf 0-rawreads/preads/ # or `mv 0-rawreads/preads/ 0-rawreads/preads_old`
+rm -rf 1-preads_ovl/      # or `mv 1-preads_ovl 1-preads_ovl_old`
+rm -rf 2-asm-falcon       # or `mv 2-asm-falcon 2-asm-falcon_old` 
 fc_run.py fc_run.cfg      
 ```
 
 ### Re-do pread overlaps
 
 ```
-rm -rf 1-preads_ovl/      # or 1-preads_ovl 1-preads_ovl_old
-rm -rf 2-asm-falcon       # or mv 2-asm-falcon 2-asm-falcon_old 
+rm -rf 1-preads_ovl/      # or `mv 1-preads_ovl 1-preads_ovl_old`
+rm -rf 2-asm-falcon       # or `mv 2-asm-falcon 2-asm-falcon_old` 
 fc_run.py fc_run.cfg      
 ```
 
 ### Re-do overlap to graph to contig
 
 ```
-rm -rf 2-asm-falcon       # or mv 2-asm-falcon 2-asm-falcon_old 
+rm -rf 2-asm-falcon       # or `mv 2-asm-falcon 2-asm-falcon_old`
 fc_run.py fc_run.cfg      
 ```
 For this, I actually typically modify the script `run_falcon_asm.sh`
