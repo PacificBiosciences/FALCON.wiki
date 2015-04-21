@@ -21,10 +21,10 @@ dependencies are not satisfied.
 
 If you want to re-run the workflow when some jobs fails or try different parameters, 
 you can restart the jobs by deleting the sentinel files and run `fc_run.py` again. 
-However, it is very important to make sure all jobs you have submitted or running 
-locally are deleted or killed. If you don't check it out, there will be multiple
-jobs trying to write into the same files and the dependent structure tracked by
-the sentinel files will be all messed up. You can get some error message which is
+**However, it is very important to make sure all jobs you have submitted or running **
+**locally are deleted or killed. If you don't check it out, there will be multiple**
+**jobs trying to write into the same files and the dependent structure tracked by**
+**the sentinel files will be all messed up.** You can get some error message which is
 hard to interpret due to the not consistent states of the system.
 
 Here are some receipts I typically use for my own work:
