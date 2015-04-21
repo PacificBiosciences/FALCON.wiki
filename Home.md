@@ -52,9 +52,11 @@ $ fc_run.py fc_run.cfg
 $ rm -rf 2-asm-falcon       # or `mv 2-asm-falcon 2-asm-falcon_old`
 $ fc_run.py fc_run.cfg      
 ```
-For this, I actually typically modify the script `run_falcon_asm.sh`
-inside `2-asm-falcon` especially for testing out different overlap
-filtering parameters of `fc_ovlp_filter.py`
+For this, I typically modify the script `run_falcon_asm.sh`
+inside `2-asm-falcon` instead of deleting the directory. It is 
+useful for testing out different overlap filtering 
+parameters of `fc_ovlp_filter.py` by changing the 
+`run_falcon_asm.sh`.
 
  
 
@@ -109,4 +111,3 @@ lot of small jobs for E. coli assembly with `-s 50` to test out the configuratio
 
 While one can try the local mode for small assembly. Unless you have one big RAM and high core
 number machine, it is not recommended for larger genome (>100Mb).
-
