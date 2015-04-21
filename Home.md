@@ -1,7 +1,7 @@
 # Plan for Next Falcon Release (v0.3) 
 
 - Integrate latest (Apr. 2015) Gene Myers' daligner code
-- New consensus code which process diploid genome better
+- New consensus code which process reads from diploid genomes better
 - Logging for tracking job submission
  
 # Tips for Restarting Jobs with Falcon
