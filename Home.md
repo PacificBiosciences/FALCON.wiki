@@ -1,7 +1,5 @@
 # Welcome to the FALCON wiki!
 
-![Logo](https://raw.githubusercontent.com/PacificBiosciences/FALCON/master/doc/falcon_icon2.png)
-
 ## Plan for Next Falcon Release (v0.3) 
 
 - Integrate latest Gene Myers' daligner code (Apr. 2015)
