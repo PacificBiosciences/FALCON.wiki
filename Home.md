@@ -102,4 +102,11 @@ a 48 core blade server, you will need 48/4 * 25Gb = 300Gb RAM to utilize all cor
 If you don't have that much RAM, you can reduce the chunk size by reducing the number used for `-s`.
 The tradeoff is that you will have more tasks, jobs and files to track.
 
-  
+I also used small `-s` number to test the job scheduler sometimes. For example, you can create a 
+lot of small jobs for E. coli assembly with `-s 50` to test out the configuration.
+
+- Local model
+
+While one can try the local mode for small assembly. Unless you have one big RAM and high core
+number machine, it is not recommended for larger genome (>100Mb).
+
