@@ -114,6 +114,7 @@ number machine, it is not recommended for larger genome (>100Mb).
 # Primary and Associated Contigs
 
 1) What are the differences between `a_ctg.fasta` and `a_ctg_base.fasta`?
+
 The `a_ctg_base.fasta` contains the sequences in the primary contigs that are corresponding to the associated contigs inside `a_ctg.fasta`. Namely,  each sequence of  `a_ctg_base.fasta` is a contiguous sub-sequence of a primary contig. For each sequence inside ``a_ctg_base.fasta`, there are some associated contigs in `a_ctg.fasta`.
 
 I think it is useful to review how the associate contigs are generated.
@@ -130,7 +131,6 @@ https://youtu.be/vwSyD31eahI
 
 This slide shows how I apply the new method on a synthetic diploid genome to demonstrate how it works.
 https://twitter.com/infoecho/status/604070162656985088
- 
 
 2) For a given contig in the alternate fasta, how can I find where it would map to in the primary contig file?
 
