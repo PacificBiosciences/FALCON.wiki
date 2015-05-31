@@ -144,3 +144,14 @@ It means the associated contig `000000F-001-01` starts from node `000941458:E` a
 
 Such repeats are typically called as “segmental duplications”. Yes, Falcon will collapse these regions if the overlapper can not distinguish the repeats. As I discuss in 1), (see slide page 14 too), in some case, it is just like the case of a diploid genome, we can potential find the two separate haplotypes. In other case, the repeat is more complicated, there are more than 2 copies, e.g. the middle part of contigs 4006 in page 21 of 
 https://speakerdeck.com/jchin/learning-genome-structrues-from-de-novo-assembly-and-long-read-mapping, then we will need some new algorithms which I am thinking about now to separate the reads into more than two groups to resolve them.
+
+
+# Does falcon have the function of assembling tetraloid genome?
+
+Falcon, as its current form, is a “diploid or polyploid aware assembler”.  I believe there is no fully specific definition what a “diploid or polyploid assembler” should deliver yet at the moment of this writing.  From the point of the genome assembly research field, it is still quite new. There were a couple of paper published before for diploid assemblies.  However, the general strategy is the phasing adding reads on top on earlier assembly step.  
+
+To some degree, the current Falcon assembler provides a better way to build that foundation for a full diploid / polyploid assembler.  Please refer to this slide deck https://speakerdeck.com/jchin/string-graph-assembly-for-diploid-genomes-with-long-reads for some detail. Some technical details of the deck are already obsoleted for a little bit, but the general concept is still applied to most recent code in Falcon.  
+
+For a tetraploid genome, depending on the genome structure, I would argue one will get better continuity from the primary contigs if you use Falcon for assembling the genome. However, you will need to do good analysis on both primary and associated contigs (or better, the assembly graph directly) after running Falcon to interpret the results correctly.  The primary contigs will be “fused” contigs from all haplotypes unless the differences between haplotypes are big such that the assembler’s overlap segregate them apart already.
+
+There are some prototype work to fully segregate the “fused primary contigs” for diploid case.  I just presented the ideas in `#SFAF2015` conference. For tetraploid case, it will need some hard-code non-trivial mathematics research work to get it work right. 
