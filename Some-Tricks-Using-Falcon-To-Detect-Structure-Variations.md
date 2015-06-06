@@ -251,10 +251,18 @@ with open("./consensus.fasta.mgaps") as f:
 
 # Detect Structure Variation from Error Corrected Reads (p-reads) without An Whole Genome _de novo_ Assembly
 
+Sometimes, whole genome assembly and post-assembly alignment might have some errors.  It might be useful to call SVs without the process.  For some smaller indel, one can call within some error corrected reads. For larger one, some local re-assmebly will help to resolve them. Here is some possible way to call SV using this p-read with whole genome assembly.
+
 *  Aligne p-reads (error corrected reads) to a reference genome with `bwa mem`
 ** Identify “soft or hard clips”/“large indels” by examining the CIGAR string in the SAM file.
-
 * For small local SVs, one can call with the p-reads vs. reference alignment
 * For larger local SVs, some local assembly might be needed
 * For non local SVs (e.g. translocations), one can simply check where the different segments of the reads mapped to
 * To avoid artifacts caused by the error correction process, one can always align the raw sequencing to confirm a call
+
+In fact, it may not hurt to assemble the reads that has big part got clipped by `bwa men` alignment. By doing assembly, it helps to reduce the redundant sequences. In this case, the contig should contain the regions of structure variations and their flanking regions. You might still need to use the `MUM` alignment approach above to generate a call set.
+
+
+# Detect Structure Variation from Raw PacBio Reads without whole genome error correction
+
+Whole genome error correction can be still expansive to compute. Another strategy, like using the p-reads along, is to find all raw reads that does not align fully to the references. We can generate a set of such reads. You can then use `FALCON` to do error correction and assembly of those reads. After that, you can call SVs by align those contigs to the reference.  
