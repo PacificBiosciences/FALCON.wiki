@@ -4,7 +4,7 @@ For high coverage data, if one can do de novo assembly, the best way to call str
 
 Douglas's `mummer` is very fast and take about 10 to 20 minutes to generate the `MUM` hits. It takes about an hour to build the index of the GRC38 reference. However, there no facility to save the index. Namely, you will need to compute the index every time you use it.  Brett Hannigan from DNAnexus wrote a wrapper to dump the index using Boost serialization library to a file so one does not have to build the index every time.  This is [my preferred version](https://github.com/godotgildor/sparseMEM-big).
 
-The following snippet shows how to create all "MUM" hits using Brett's branch of `sparseMEM-big` to align the assembly contigs `consensus.fasta` to `GCA_000001405.15_GRCh38_no_alt_analysis_set.fasta`.
+The following snippet shows how to create all "MUM" hits using Brett's branch of `sparseMEM-big` to align the assembly contigs `consensus.fasta` to `GCA_000001405.15_GRCh38_no_alt_analysis_set.fasta`. (Surely, you will need to go over the Boost building process to build Brett's version. If you don't know how to do it, you can learn a lot of Boost manual.)
 
 ```
 ./create_mummer_index GCA_000001405.15_GRCh38_no_alt_analysis_set.fasta 
@@ -12,6 +12,137 @@ mv GCA_000001405.15_GRCh38_no_alt_analysis_set.mum GCA_000001405.15_GRCh38_no_al
 ~/build/sparseMEM-big/mummer -b -l 24 -qthreads 48 -mum /read_data/GRCh38/GCA_000001405.15_GRCh38_no_alt_analysis_set.mum.idx ./consensus.fasta > conensus.fasta.mum
 ```
 
+I wrote a simple script called `multi_mgap_p.py` to split the `conensus.fasta.mum` by contigs to run `mgaps` from `Mummer3` in parallel.
+
+```
+$ cat multi_mgap_p.py
+import sys
+import os
+
+def cluster_mum(inputs):
+    mum_data, contig_id = inputs
+    outputs = []
+    for ch in mum_data:
+        outputs.append( "> %s:%s" % (contig_id, ch) )
+        for l in mum_data[ch]:
+            outputs.append( "\t".join(l) )
+    return "\n".join(outputs)
+
+fn = sys.argv[1]
+mum_data = {}
+contig_id = ""
+n = 32
+tmp_mum_out = []
+for i in range(n):
+    tmp_mum_out.append( open("tmp_out_%02d.mum" % i,"w") )
+
+with open(fn) as f:
+    for l in f:
+        l = l.strip().split()
+        if l[0] == ">":
+            if len(mum_data) != 0:
+                output_data = cluster_mum( (mum_data, contig_id) )
+                i = hash(contig_id) % 32
+                print >> tmp_mum_out[i], output_data
+            mum_data = {}
+            contig_id = "_".join(l[1:])
+        else:
+            mum_data.setdefault(l[0],[])
+            mum_data[l[0]].append(l[1:])
+
+
+    if len(mum_data) != 0:
+        output_data = cluster_mum( (mum_data, contig_id) )
+        i = hash(contig_id) % 32
+        print >> tmp_mum_out[i], output_data
+
+for i in range(n):
+    tmp_mum_out[i].close()
+
+for i in range(n):
+    os.system("cat tmp_out_%02d.mum | mgaps -d 1000 -l 10000 -f 1 -s 100000 > tmp_mgaps_out_%02d &" % (i,i))
+```
+
+Note the parameters that one passes to `mgaps` might affect the sensitivity and specificity of SV calling. 
+
+The next step is to concatenate the `mgaps` output.
+
+```
+cat tmp_mgaps* >  conensus.fasta.mgaps
+```
+
+By parsing the outputted `conensus.fasta.mgaps` to find the gaps or breaking points in the alignments, one can do some quick SV calls.
+
+Here is an example script to generate a bed file of all the SV location called.
+
+```
+$ cat mgaps_to_bed.py
+
+from falcon_kit.FastaReader import FastaReader
+
+ctg_seq = {}
+f = FastaReader("./consensus.fasta")
+for r in f:
+    ctg_seq[r.name] = r.sequence
+
+mum_hits = {}
+
+with open("./consensus.fasta.mgaps") as f:
+    aln_data = []
+    pre_chunk = None
+    for l in f:
+        l = l.strip().split()
+        if l[0] == ">":
+            try:
+                if len(aln_data) != 0:
+                    mum_hits[(ctg, chr_)] = aln_data
+                ctg, chr_ = l[1].split(":")
+                aln_data = []
+            except:
+                print l
+        else:
+            if l[0] != "#":
+                try:
+                    chr_pos, ctg_pos, aln_len, dummy, chr_gap, ctg_gap = l
+                    chr_pos = int(chr_pos)
+                    ctg_pos = int(ctg_pos)
+                    aln_len = int(aln_len)
+                    chr_gap = int(chr_gap) if chr_gap != "-" else "-"
+                    ctg_gap = int(ctg_gap) if ctg_gap != "-" else "-"
+                    cur_chunk = ( chr_pos, ctg_pos, aln_len, chr_gap, ctg_gap )
+                    if chr_gap != "-" and ctg_gap != "-":
+                        if (chr_gap > 100 or ctg_gap > 100) and abs(chr_gap - ctg_gap) > 100 :
+                            aln_data.append( (pre_chunk, cur_chunk) )
+                    pre_chunk = cur_chunk
+                except:
+                    print l
+    if len(aln_data) != 0:
+        mum_hits[(ctg, chr_)] = aln_data
+
+flanking_size = 2500
+
+with open("consensus.fasta.SV.bed","w") as f:
+    for k in mum_hits.keys():
+        ctg_id, chr_id = k
+        #ctg_num = ctg_id.split("|")[0].split("_")[1]
+        ctg_num = ctg_id
+        for pre_chunk, gap_chunk in mum_hits[k]:
+            if pre_chunk == None:
+                continue
+            #print k, pre_chunk, gap_chunk
+            chr_pos1, ctg_pos1, aln_len1, chr_gap1, ctg_gap1 = pre_chunk
+            chr_pos2, ctg_pos2, aln_len2, chr_gap2, ctg_gap2 = gap_chunk
+            bed_line = [chr_id, chr_pos2 - chr_gap2 - flanking_size, chr_pos2 + flanking_size, str(chr_pos2)+":"+ctg_num+"_"+str(chr_gap2)+":"+str(ctg_gap2),100]
+            if ctg_id[-7:] == "Reverse":
+                bed_line += ["-"]
+            else:
+                bed_line += ["+"]
+            bed_line += [ chr_pos2 - chr_gap2, chr_pos2 ]
+            if ctg_id[-7:] == "Reverse":
+                bed_line += ["255,0,0"]
+            else:
+                bed_line += ["0,0,255"]
+```
 
 
 
