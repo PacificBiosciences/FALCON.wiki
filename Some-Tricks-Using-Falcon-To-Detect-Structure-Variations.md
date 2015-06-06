@@ -68,7 +68,7 @@ Note the parameters that one passes to `mgaps` might affect the sensitivity and 
 The next step is to concatenate the `mgaps` output.
 
 ```
-cat tmp_mgaps* >  conensus.fasta.mgaps
+cat tmp_mgaps* >  consensus.fasta.mgaps
 ```
 
 By parsing the outputted `conensus.fasta.mgaps` to find the gaps or breaking points in the alignments, one can do some quick SV calls.
@@ -76,7 +76,7 @@ By parsing the outputted `conensus.fasta.mgaps` to find the gaps or breaking poi
 Here is an example script to generate a bed file of all the SV location called.
 
 ```
-$ cat mgaps_to_bed.py
+$ cat mgaps_to_SV_bed.py
 
 from falcon_kit.FastaReader import FastaReader
 
