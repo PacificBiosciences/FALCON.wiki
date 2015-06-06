@@ -142,9 +142,112 @@ with open("consensus.fasta.SV.bed","w") as f:
                 bed_line += ["255,0,0"]
             else:
                 bed_line += ["0,0,255"]
+             print >>f, "\t".join([str(c) for c in bed_line])
+
 ```
 
+Thees lines
+```
+ if (chr_gap > 100 or ctg_gap > 100) and abs(chr_gap - ctg_gap) > 100 :
+                            aln_data.append( (pre_chunk, cur_chunk) )
+```
+filer out gaps < 100 bp or the difference of the gap size < 100 bp. You can adjust the logic to get more sensitive calls but you should consider other filtering criteria to filter out false positives.
 
+You can also generate the whole genome alignment from the mgaps file. Here is a script I use for that:
+
+```
+$ cat dump_ctg_aln_bed.py
+
+from falcon_kit.FastaReader import FastaReader
+
+def get_q_cov_base(aln_data):
+    return sum([x[2] for x in aln_data])
+
+def get_q_ave_idt(aln_data, id_):
+    return 1.0*sum([x[-1] for x in aln_data[id_]])/len(aln_data[id_])
+
+def get_contig_extent(aln_data):
+    ad = aln_data[:]
+    #ad = [x for x in ad if x[-1]>98 and x[-2] > 10000]
+    ad.sort(key=lambda x:x[0])
+    return ad[0][0],ad[-1][2]+ad[-1][0], ad[0][1], ad[-1][2] + ad[-1][1]
+
+ctg_seq = {}
+
+f = FastaReader("./consensus.fasta")
+for r in f:
+    r_id = r.name.split()[0]
+    ctg_seq[r_id] = r.sequence
+
+with open("./consensus.fasta.mgaps") as f:
+    aln_data = []
+
+    for l in f:
+        l = l.strip().split()
+        if l[0] == ">" or l[0] == "#":
+            if len(aln_data) != 0:
+                q_cov = get_q_cov_base(aln_data)
+                if ctg[-7:] == "Reverse":
+                    ctg2 = ctg[:-8]
+                else:
+                    ctg2 = ctg
+                ctg_len = len(ctg_seq[ctg2])
+                ctg_num = ctg.split("|")[0]
+                #ctg_num = ctg.split("|")[1]
+                s, e, qs, qe = get_contig_extent(aln_data)
+                q_cov_pct = int(100.0*q_cov/ctg_len)
+                r_cov_pct = int(100.0*q_cov/(e-s))
+
+                
+                bed_line = [chr_, s, e, ctg_num + ":" + str(ctg_len)+"_" + str(s) + ":" + str(e) + ":" + "%d" % r_cov_pct, q_cov_pct]
+                if ctg[-7:] == "Reverse":
+                    bed_line += ["-"]
+                else:
+                    bed_line += ["+"]
+
+                bed_line += [ s, e ]
+                if ctg[-7:] == "Reverse":
+                    bed_line += ["255,0,0"]
+                else:
+                    bed_line += ["0,0,255"]
+                print "\t".join( [str(c) for c in bed_line] )
+            if l[0] != "#":
+                ctg, chr_ = l[1].split(":")
+            aln_data = []
+        else:
+            chr_pos, ctg_pos, aln_len, dummy, chr_gap, ctg_gap = l
+            chr_pos = int(chr_pos)
+            ctg_pos = int(ctg_pos)
+            aln_len = int(aln_len)
+            cur_chunk = ( chr_pos, ctg_pos, aln_len )
+            aln_data.append(  cur_chunk )
+
+    if len(aln_data) != 0:
+        q_cov = get_q_cov_base(aln_data)
+        if ctg[-7:] == "Reverse":
+            ctg2 = ctg[:-8]
+        else:
+            ctg2 = ctg
+        ctg_num = ctg.split("|")[0]
+        ctg_len = len(ctg_seq[ctg2])
+        s, e, qs, qe = get_contig_extent(aln_data)
+        q_cov_pct = int(100.0*q_cov/ctg_len)
+        r_cov_pct = int(100.0*q_cov/(e-s))
+
+        
+        bed_line = [chr_, s, e, ctg_num + ":" + str(ctg_len)+"_" + str(s) + ":" + str(e) + ":" + "%d" % r_cov_pct, q_cog_pct]
+        if ctg[-7:] == "Reverse":
+            bed_line += ["-"]
+        else:
+            bed_line += ["+"]
+
+        bed_line += [ s, e ]
+        if ctg[-7:] == "Reverse":
+            bed_line += ["255,0,0"]
+        else:
+            bed_line += ["0,0,255"]
+        print "\t".join( [str(c) for c in bed_line] )
+```
 
 # Detect Structure Variation from Error Corrected Reads (p-reads) without An Whole Genome _de novo_ Assembly
 
