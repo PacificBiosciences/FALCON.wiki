@@ -6,3 +6,5 @@
 - Logging for tracking job submission
  
 # [FAQs](https://github.com/PacificBiosciences/FALCON/wiki/FAQs)
+
+Falcon is not meant to be a "push-button" assembler (yet) except for very small genomes. To get best results, one might need some knowledge about various distributed computation system and some basic genome assembly theory.  I will collect some question and answer in the [FAQs](https://github.com/PacificBiosciences/FALCON/wiki/FAQs) page which might help you.
