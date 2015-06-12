@@ -51,7 +51,8 @@ In this manual, we will go over the hierarchical genome assembly process and the
 [[wiki/Installation|Installation]]
 
 ## [[Running]]
-[[Running `fc_run.py`|Running]]
+[[wiki/Running|Running]]
+
 ## Raw sub-reads overlapping for error correction
 
 In this version of the Falcon kit, the overlapping is done with a modified
