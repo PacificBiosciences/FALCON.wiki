@@ -48,7 +48,7 @@ In this manual, we will go over the hierarchical genome assembly process and the
 `fc_run.py` option choice side-by-side.
 
 ### Getting started
-* [[Installation and environment|Installation]]
+* [Installation and environment](https://github.com/pb-cdunn/FALCON-module/wiki/Installation)
 * [[Running `fc_run.py`|Running]]
 
 ## Raw sub-reads overlapping for error correction
