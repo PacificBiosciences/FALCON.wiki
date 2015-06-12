@@ -47,11 +47,9 @@ overall coverage and adjust the options accordingly.
 In this manual, we will go over the hierarchical genome assembly process and the
 `fc_run.py` option choice side-by-side.
 
-## [[Installation]]
-[[wiki/Installation|Installation]]
-
-## [[Running]]
-[[wiki/Running|Running]]
+### Getting started
+* [[Installation and environment|Installation]]
+* [[Running `fc_run.py`|Running]]
 
 ## Raw sub-reads overlapping for error correction
 
