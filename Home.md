@@ -6,9 +6,9 @@
 - Logging for tracking job submission
 
 ## Getting started
-* [[Installation-and-Environment]]
-* [[Running]]
-* [[Complete-example]]
+* [[Setup:-Installation-and-Environment]]
+* [[Setup:-Running]]
+* [[Setup:-Complete-example]]
 
 ## [FAQs](https://github.com/PacificBiosciences/FALCON/wiki/FAQs)
 
