@@ -1,1 +1,26 @@
 # Contributions from users
+## Clarification on "job" directories.
+Each job_ directory is associated with a number N. That job_ directory has all of the las files for N and all x < N. For example, if N is 62 for this job_ directory, then it will have:
+
+raw_reads.5.raw_reads.62.N1.las
+raw_reads.62.raw_reads.5.N1.las
+
+However, it will not have
+
+raw_reads.67.raw_reads.62.N1.las
+That las file will be in the job_ directory associated with N=67.
+
+You can tell what N is for a particular job directory by looking at the rj_*.sh command in the job directory. The first raw_reads file on that line will tell you the value of N. For example,
+
+/usr/bin/time daligner -v -t16 -H6000 -e0.7 -s1000 raw_reads.62 raw_reads.1 raw_reads.2 ...
+
+shows you that N = 62 for this job_ directory.
+
+The las files in a job_ directory have symbolic links to them from the m_ directories. Las files have 2 numbers in them such as:
+raw_reads.7.raw_reads.62.N3.las
+The first number in the las file (in this case "7") tells you which m_ directory is linked to this las file, in this case it is m_00007
+
+The larger number (which could be the first or the second number) tells you which job_ directory this las file will be in. In this example, raw_reads.7.raw_reads.62.N3.las will be in the job_ directory with N = 62.
+
+### Caveat
+For large data, the jobs may be split even further. There may be several "job" directories for a given "first" number. The union of those will cover all "second" numbers less than the "first" number.
