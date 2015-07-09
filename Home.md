@@ -1,4 +1,4 @@
-## Plan for Next Falcon Release (v0.3) 
+## Falcon v0.3 Release Note  
 
 - Integrate latest (Apr. 2015) Gene Myers' daligner code
 - Supporting read length up to 100kb from current 64kb
