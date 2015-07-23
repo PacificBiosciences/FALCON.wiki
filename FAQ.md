@@ -1,3 +1,4 @@
+----
 ## How do I configure logging?
 See [issue #139](../../issues/139).
 
