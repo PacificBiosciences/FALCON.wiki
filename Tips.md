@@ -149,6 +149,3 @@ To some degree, the current Falcon assembler provides a better way to build that
 For a tetraploid genome, depending on the genome structure, I would argue one will get better continuity from the primary contigs if you use Falcon for assembling the genome. However, you will need to do good analysis on both primary and associated contigs (or better, the assembly graph directly) after running Falcon to interpret the results correctly.  The primary contigs will be “fused” contigs from all haplotypes unless the differences between haplotypes are big such that the assembler’s overlap segregate them apart already.
 
 There are some prototype work to fully segregate the “fused primary contigs” for diploid case.  I just presented the ideas in `#SFAF2015` conference. For tetraploid case, it will need some hard-code non-trivial mathematics research work to get it work right. 
-
-## How do I configure logging?
-See [issue #139](../../issues/139).
