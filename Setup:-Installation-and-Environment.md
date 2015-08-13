@@ -33,7 +33,7 @@ python --version
 ## Python virtualenv
 We install everything as a Python `virtualenv` in a shared directory across the computational nodes:
 ```sh
-FC=$(pwd)/fc_env
+FC=fc_env
 virtualenv --no-site-packages  --always-copy   $FC
 ## New python executable in /home/UNIXHOME/jchin/task2014/falcon_pb_github/fc_env/bin/python
 ## Installing setuptools, pip, wheel...done.
