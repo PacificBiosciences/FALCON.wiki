@@ -22,6 +22,8 @@ gcc --version
 ## This is free software; see the source for copying conditions.  There is NO
 ## warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
+# We also use GNU make, which might be called 'make' or 'gmake'.
+
 python --version
 ## Python 2.7.6
 
@@ -31,7 +33,7 @@ python --version
 ## Python virtualenv
 We install everything as a Python `virtualenv` in a shared directory across the computational nodes:
 ```sh
-FC=fc_env
+FC=$(pwd)/fc_env
 virtualenv --no-site-packages  --always-copy   $FC
 ## New python executable in /home/UNIXHOME/jchin/task2014/falcon_pb_github/fc_env/bin/python
 ## Installing setuptools, pip, wheel...done.
