@@ -1,6 +1,6 @@
 ----
 ## How do I configure logging?
-See [issue #139](../../issues/139).
+See [issue #139](../issues/139).
 
 ----
 ## What does the FASTA header mean?
