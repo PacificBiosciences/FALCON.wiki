@@ -250,6 +250,14 @@ post-processing procedure to de-duplicate some of the associated contigs induced
 by errors will be developed in the future. ( You are encourage to find some
 creative way to solve this problem for sure. )
 
+## General daligner options
+**daligner** is controlled by `pa_HPCdaligner_option` and `ovlp_HPCdaligner_option`.
+
+To limit memory, one can use the “-M” option. For human assembly, we tested with -M 32 for using 32G RAM for each daligner. Other possibilities are under investigation.
+
+For more details on daligner options, see [dazzlerblog](https://dazzlerblog.wordpress.com/2014/07/10/dalign-fast-and-sensitive-detection-of-all-pairwise-local-alignments/).
+
+
 # Working directory structure, job recovery and trouble shooting
 
 The code is designed to work in single directory.  The typical layout of a
