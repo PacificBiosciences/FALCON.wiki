@@ -1,3 +1,7 @@
+This is a detailed explanation of the steps, in case you have trouble. But please just try to follow [our Installation Guide](https://github.com/PacificBiosciences/FALCON/wiki/Setup:-Installation-and-Environment).
+
+# Detailed example
+
 Here is a simple shell script that creates the environment, installs the
 packages, and runs a simple test:
 ```sh
