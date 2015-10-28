@@ -21,3 +21,8 @@ See [issue #174](../issues/174).
 ## Can I use Torque instead of SGE?
 ### Answer
 In theory, yes, we support Torque. For some possible settings, see [issue #227](../pull/227).
+
+----
+## Does Falcon work with .bas.h5 and .bax.h5 files?
+### Answer
+See [issue #232](../issues/232).
