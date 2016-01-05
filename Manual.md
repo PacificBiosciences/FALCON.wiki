@@ -27,7 +27,7 @@ cpu-rich computational job queues
 
 With a file that contains a set of sub-reads, the script `fc_run.py` can drive
 the workflow managing checking the data dependency and submitting the jobs for
-each step and generating a draft assembly from the giving data.
+each step and generating a draft assembly from the given data.
 
 `fc_run.py` is the workflow driving script needs to be run on a machine which
 allow long last time through the period of time of the whole assembly process.
