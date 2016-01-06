@@ -128,22 +128,22 @@ error correction by a binary executable `LA4Falcon` to `fc_consensus.py`. The
 generating consensus are done with back-end code written in C for speed.)
 
 The `fc_consensus.py` has many options. You can use the `falcon_sense_option` to
-control it.  In most of case, the `--min_cov` and `--max_n_read` are the most
-important options.  `--min_cov` controls when a seed read getting trimmed or
-broken due to low coverage.  `--max_n_read` put a cap on the number of reads
-used for error correction. In high repetitive genome, you will need to put
+control it.  In most cases, the `--min_cov` and `--max_n_read` are the most
+important options. `--min_cov` controls when a seed read gets trimmed or
+broken due to low coverage. `--max_n_read` puts a cap on the number of reads
+used for error correction. In highly repetitive genome, you will need to put
 smaller `--max_n_read` to make sure the consensus code does not waste time
 aligning repeats. The longest proper overlaps are used for correction to reduce the
 probability of collapsed repeats.
 
-One can use `cns_concurrent_jobs` to control the maximum number of concurrent
+One can use `cns_concurrent_jobs` to control the maximum number of concurrent jobs
 submitted to the job management system.
 
 ## Overlapping detection of the error corrected reads
 
 This part is pretty much the same as the first overlapping stage, although some
-"hacks" are necessary as `daligner` only take native raw reads as default.  
-`fc_run.py` generates a fasta file of error corrects where the fasta header is
+"hacks" are necessary as `daligner` only takes native raw reads as default.  
+`fc_run.py` generates a fasta file of error-corrected reads where the fasta header is
 parse-able by `daligner`.  The following parameters control the computation
 process for this step:
 
@@ -162,20 +162,20 @@ much lower now so we expect much higher correlation between the p-reads.
 
 ## Overlap filtering
 
-Not all overlap are "independent" so it is possible to impose some filtering
+Not all overlaps are "independent", so it is possible to impose some filtering
 step to reduce computation and assembly graph complexity. For example, if a read
 is fully contained in another read, the overlap information between these two
-read does not provide extra information for re-constructing the genome. Also,
-due to the transitive property of the overlapping relations, many overlap
+reads does not provide extra information for re-constructing the genome. Also,
+due to the transitive property of the overlapping relations, a lot of overlap
 information can be simply inferred.  In fact, the first stage for constructing
 contigs are to remove the transitive reducible edges. It means that we might
 just needs the "best `n` overlaps" in the 5' or 3' ends.  The `--bestn`
 parameter in `overlap_filtering_setting` option can be used to control the
 maximum overlap reported for each read.
 
-Another useful heuristics is to only keep reads that has average 5' and 3'
-coverage.  If a read is ended in a repeat regions, it might have higher than
-normal coverages of the end which is a repeat.  Such reads does not provide much
+Another useful heuristics is to only keep reads that have average 5' and 3'
+coverage.  That's because if a read ends in a repeat, it might have higher than
+normal coverage at the end which is a repeat.  And such reads do not provide much
 value for uniquely resolving the related repeats.  We can filter them out and
 hopefully there are reads which span through the repeats and have "normal"
 unique anchors on both ends.  Also, if the coverage is too low on one end of a
