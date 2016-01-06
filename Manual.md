@@ -91,23 +91,23 @@ overlapping step for error correction. One strategy is to chose smaller
 `length_cutoff_pr` for getting better assembly.
 
 The option `pa_concurrent_jobs` controls the number of concurrent jobs that can
-be submitted by `fc_run.py`.  `sge_option_da` and `sge_option_la` controls the
+be submitted by `fc_run.py`.  `sge_option_da` and `sge_option_la` control the
 job queue and the number of slots of the `daligner` jobs.  The default number of
 thread used by `daligner` is 4. However, depending on the cluster configuration
-and the amount of memoery of the computational nodes, you might want to use more
-than 4 slots.  The best to chose the right number is to consult your local HPC
-gurus and do some small experiments firest.
+and the amount of memory of the computational nodes, you might want to use more
+than 4 slots.  To chose the right number it's best to consult your local HPC
+gurus and do some small experiments first.
 
-The total numebr of jobs that is run is determined how one "splits" the sequence
+The total number of jobs that are run is determined by how one "splits" the sequence
 database. You should read Gene Myers's blog ( http://dazzlerblog.wordpress.com )
 carefully to know how to tune the option `pa_DBsplit_option` and
-`pa_HPCdaligner_option`.  Generally, for large genome, you should use `-s400`
-(400Mb sequence per block) in `pa_DBsplit_option`. This will make smaller number
-of jobs but each job runs longer. However, if you have job queue system which
-has limit of how long a job can run, it might be desirable to have smaller
+`pa_HPCdaligner_option`.  Generally, for large genomes, you should use `-s400`
+(400Mb sequence per block) in `pa_DBsplit_option`. This will make a smaller number
+of jobs but each job will run longer. However, if you have a job queue system which
+limits how long a job can run, it might be desirable to have a smaller
 number for the `-s` option.
 
-Another parameter affects the total number of jobs is the `-dal` option in
+Another parameter that affects the total number of jobs is the `-dal` option in
 `pa_HPCdaligner_option`. The number for the `-dal` option determines how many
 blocks are compared to each in single jobs. Larger number gives larger jobs but
 smaller amount of total jobs. Smaller number gives smaller jobs but you have to
