@@ -58,6 +58,6 @@ wget https://www.dropbox.com/s/v6wwpn40gedj470/m140913_050931_42139_c10071365240
 wget https://www.dropbox.com/s/j61j2cvdxn4dx4g/m140913_050931_42139_c100713652400000001823152404301535_s1_p0.3.subreads.fasta
 cd ..
 find data -name "*.fasta" > input.fofn
-cp $WORK/FALCON-module/FALCON/examples/fc_run_ecoli.cfg .
+cp $WORK/FALCON-integrate/FALCON/examples/fc_run_ecoli.cfg .
 fc_run.py fc_run_ecoli.cfg
 ```
