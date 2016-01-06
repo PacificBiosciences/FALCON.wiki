@@ -18,7 +18,7 @@ for generating a genome assembly from a set of sequencing reads:
 
 Each of the steps is accomplished with different command line tools implementing
 different sets of algorithms to accomplish the work.  Also, the computational
-requirements are also quite different for each step.  The manual assumes the
+requirements are quite different for each step.  The manual assumes the
 user has a reasonable amount of computational resources. For example, to assemble a
 100M size genome with a reasonable amount of time, one might need at least 32
 core cpus and 128Gb RAM. The code is written with the assumption of a cluster
