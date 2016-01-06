@@ -16,13 +16,13 @@ for generating a genome assembly from a set of sequencing reads:
 * Constructing graph from overlaps
 * Constructing contig from graph
 
-Each of the step is accomplished with different command line tools implementing
-different set algorithms to accomplish the work.  Also, the computation
-requirement are also quite different for each steps.  The manual assumes the
-user has a reasonable amount computation resources. For example, to assemble
+Each of the steps is accomplished with different command line tools implementing
+different sets of algorithms to accomplish the work.  Also, the computational
+requirements are also quite different for each step.  The manual assumes the
+user has a reasonable amount of computational resources. For example, to assemble a
 100M size genome with a reasonable amount of time, one might need at least 32
 core cpus and 128Gb RAM. The code is written with the assumption of a cluster
-computation environment. One need a job queue for long last scripting job and
+computating environment. One needs a job queue for long last scripting job and
 cpu-rich computational job queues
 
 With a file that contains a set of sub-reads, the script `fc_run.py` can drive
