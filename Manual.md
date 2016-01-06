@@ -185,7 +185,7 @@ anyway. The `--max_cov` and `--min_cov` are used for filtering reads that have
 too high or too low overlaps.
 
 The filtering scripts also allows filtering out some "split" reads.  If a read
-have very unequal coverages between the 5' and 3' ends, it can be also the signal that
+have very unequal coverage between the 5' and 3' ends, it can be also a signal that
 one end is a repeat.  The `--max_diff` parameter can be used to filter out the
 reads where one ends has much more coverage than the other end.
 
