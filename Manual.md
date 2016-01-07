@@ -86,7 +86,7 @@ overlapping step.  In the final assembly, more reads may not lead to a better
 assembly due to some of the reads can be noisy and create false links in the
 assembly graph. Sometimes, it might make sense to try different
 `length_cutoff_pr` as it is relative cheap for computation than the first
-overlapping step for error correction. One strategy is to chose smaller
+overlapping step for error correction. One strategy is to choose a smaller
 `length_cutoff` and do the computation once. Later, we can use different
 `length_cutoff_pr` for getting better assembly.
 
