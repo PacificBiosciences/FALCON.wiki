@@ -424,7 +424,7 @@ $ head -10 utg_data
 ```
 
 The forth field indicates the type of the unitigs, the fifth field is the
-estimate length of the untig and the six field is the total number of overlapped
+estimate length of the unitig and the six field is the total number of overlapped
 bases in the unitig.  There are three kinds of unitigs: "simple", "contained",
 and "compound".  "Simple" unitigs are those unitigs which are just a simple path
 (every node has one in- and one out-edge except the begining and ending nodes of
