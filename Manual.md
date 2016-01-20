@@ -124,7 +124,7 @@ ignore all reads less than 1kb by specifying `-l1000`.
 The output of `daligner` is a set of `.las` files that contains information of
 the alignments between the reads.  Such information is dumped as sequences for
 error correction by a binary executable `LA4Falcon` to `fc_consensus.py`. The
-`fc_consensus.py` dose the work to generate consensus. (The alignments for
+`fc_consensus.py` does the work to generate consensus. (The alignments for
 generating consensus are done with back-end code written in C for speed.)
 
 The `fc_consensus.py` has many options. You can use the `falcon_sense_option` to
