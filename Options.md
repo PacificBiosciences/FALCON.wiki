@@ -21,3 +21,6 @@ pa_dbsplit_option=-x500 -s1000 -a
 Within "Advanced Analysis Parameters", in the *Assembly* `FALCON cfg overrides` box, you can set any options in a semicolon-separated list, case-insensitive, e.g.
 
     pa_dbsplit_option=-x500 -s1000 -a; falcon_sense_option=--output_multi --min_idt 0.70 --min_cov 4;
+
+## Options for specific tools
+You can get this via `--help` on the command-line. Or just look at the options and defaults [for any tool](../../tree/master/falcon_kit/mains).
