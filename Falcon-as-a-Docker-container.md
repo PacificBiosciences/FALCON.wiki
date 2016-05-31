@@ -24,9 +24,6 @@ Running on an AWS EC2 cluster instance involves mapping /mydata to the local dir
 
 I have run Falcon assemblies in a Docker image on AWS and the NERSC Cori supercomputer (using shifter). If you have questions about running Falcon with Docker, please let me know.
 
-Thanks,
-Bill
-
 ```
 ubuntu@ip-172-31-50-64:~/make_falcon$ cat Dockerfile
 FROM ubuntu:14.04
@@ -49,3 +46,5 @@ RUN cd DALIGNER && make
 RUN cd DALIGNER && cp daligner daligner_p DB2Falcon HPCdaligner LA4Falcon LAmerge LAsort  ../$FC/bin
 CMD /mydata/do-assemble.sh
 ```
+
+via Bill
