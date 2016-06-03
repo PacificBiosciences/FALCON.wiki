@@ -2,7 +2,7 @@ A manuscript for demonstrating and evaluating FALCON/FALCON-Unzip for diploid ge
 
 You can obtain the data sets used as for the manuscript:
 
-Arabidopsis data: PRJNA314706
+Arabidopsis data: PRJNA314706 
 
 V. vinifera cv. Cabernet Sauvignon: PRJNA316730 
 
@@ -14,7 +14,7 @@ The assembly results can be downloaded:
 https://downloads.pacbcloud.com/public/dataset/PhasedDiploidAsmPaperData/FUNZIP-PhasedDiploidAssemblies.tgz
 
 
-Note that both FALCON/FALCON-Unzip are actively under development so the assemblies presented are from earlier revision. The repository URLs, revision, and git tagged revision used for the paper is listed below. We will work to make the master head revision between FALCON/FALCON-Unzip compatible and will likely eventual integrate the two repository. If you like to try it for now, you use follow the instructions in the FALCON-Integrate repository to install and install FALCON-Unzip with `git clone` and `python setup.py` in your environment.  
+Note that both FALCON/FALCON-Unzip are actively under development so the assemblies presented are obtained with the code from earlier revisions. The repository URLs, revisions, and git tagged revisions used for the paper is listed below. We will  ensure the master head revision between FALCON/FALCON-Unzip compatible and will likely eventual integrate the two repositories. If you like to try it for now, you should follow the instructions in the FALCON-Integrate repository to install and install FALCON-Unzip with `git clone` and `python setup.py` in your environment.  
 
 ```
 FALCON-Integrate: 
