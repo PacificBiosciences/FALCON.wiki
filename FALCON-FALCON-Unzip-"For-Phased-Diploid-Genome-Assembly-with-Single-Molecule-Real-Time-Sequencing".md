@@ -1,4 +1,4 @@
-A manuscript for demonstrating and evaluating FALCON/FALCON-Unzip for diploid genome assembly is available in BioRxiv(). The manuscript also includes the technical details of the underlying ideas and algorithms used for assembling diploid genomes. 
+A manuscript for demonstrating and evaluating FALCON/FALCON-Unzip for diploid genome assembly is available in BioRxiv (http://biorxiv.org/content/early/2016/06/03/056887). The manuscript also includes the technical details of the underlying ideas and algorithms used for assembling diploid genomes. 
 
 You can obtain the data sets used as for the manuscript:
 
