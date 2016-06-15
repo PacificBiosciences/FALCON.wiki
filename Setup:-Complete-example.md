@@ -40,7 +40,7 @@ cd ..
 
 cd DAZZ_DB/
 make
-cp DBrm DBshow DBsplit DBstats fasta2DB $FC/bin/
+cp DBrm DBshow DBsplit DBstats DBdump fasta2DB $FC/bin/
 cd ..
 
 cd DALIGNER
