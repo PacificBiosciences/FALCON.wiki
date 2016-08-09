@@ -23,29 +23,41 @@ target = assembly
 # (string) "assembly" or "preads"
 # If "preads", then pre-assembly stage is skipped and input is assumed to be preads.
 
+default_conconcurrent_jobs = 8
+# (int) maximum concurrency
+# This applies even to "local" (non-distributed) jobs.
+
+# Use these to override the default concurrency for any section.
+pa_concurrent_jobs = %(default_concurrent_jobs)
+cns_concurrent_jobs = %(default_concurrent_jobs) 
+ovlp_concurrent_jobs = %(default_concurrent_jobs)
+
 job_type = local
 # (string) grid submission system, or "local"
 # case-insensitive
 # Supported types include: "sge", "lsf", "pbs", "torque", "slurm", "local"
 
-# maximum concurrency -- different for different stages
-default_conconcurrent_jobs = 8
-
-pa_concurrent_jobs = %(default_concurrent_jobs)
-cns_concurrent_jobs = %(default_concurrent_jobs) 
-ovlp_concurrent_jobs = %(default_concurrent_jobs)
+job_queue = default
+# (string) grid job-queue name
+# Can be overridden with section-specific sge_option_*
 
 # Grid job distribution options
 # No matter what the job_type, we call these "sge_option_*".
 # These are ignored for the "local" job_type.
-# These are REQUIRED for all other job_types.
 # Typical values:
-sge_option_cns =  -q default -pe smp 4
-sge_option_da =  -q default -pe smp 4
-sge_option_fc =  -q default -pe smp 4
-sge_option_la =  -q default -pe smp 4
-sge_option_pda =  -q default -pe smp 4
-sge_option_pla =  -q default -pe smp 4
+sge_option_da =   -pe smp 4
+sge_option_la =   -pe smp 4
+sge_option_cns =  -pe smp 4
+sge_option_pda =  -pe smp 4
+sge_option_pla =  -pe smp 4
+sge_option_fc =   -pe smp 4
+
+# da:  daligner (stage-0)
+# la:  las-merging (stage-0)
+# cns: consensus (stage-0)
+# pda: daligner on preads (stage-1)
+# pla: las-merging on preads (stage-1)
+# fc:  falcon (stage-2)
 
 # sub-tool options
 # For specific sub-tool options, try `--help`, search for docs here, or see
