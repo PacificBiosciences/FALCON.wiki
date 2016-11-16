@@ -148,6 +148,7 @@ parse-able by `daligner`.  The following parameters control the computation
 process for this step:
 
 ```
+    job_queue = jobqueue
     sge_option_pda = -pe smp 8 -q jobqueue
     sge_option_pla = -pe smp 2 -q jobqueue
     ovlp_concurrent_jobs = 32
