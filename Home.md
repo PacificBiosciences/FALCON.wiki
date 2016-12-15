@@ -10,7 +10,7 @@
 
 Falcon is not meant to be a "push-button" assembler (yet) except for very small genomes. To get best results, one might need some knowledge about various distributed computation system and some basic genome assembly theory.  I will collect some question and answer in the [[FAQ]] page which might help you.
 
-See also [[Manual]], [[Tips]], and [[Contrib]].
+See also [[Manual]], [[Tips]], and [[Contrib]] and http://pb-falcon.readthedocs.io 
 
 For discussions, go to our google-groups:
 * https://groups.google.com/forum/#!forum/smrt_denovo
