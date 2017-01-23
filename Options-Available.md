@@ -122,3 +122,20 @@ use_tmpdir = false
 # If "true", use TMPDIR. (Actually, `tempfile.tmpdir`. See standard Python docs: https://docs.python.org/2/library/tempfile.html )
 # If the value looks like a path, then it is used instead of TMPDIR.
 ```
+
+## Job-distribution in "blocking" mode
+Many sites have problems with filesystem latency. One way around that is to use "blocking" qsub calls, so the end-of-job is implied by the finishing of the system call, rather than by polling the filesystem.
+
+This will differ for different job-distribution systems. For **qsub**, use `-sync y` for blocking-mode:
+```ini
+[General]
+use_tmpdir = true  # still recommended
+pwatcher_type = blocking
+job_type = string
+job_queue =  qsub -S /bin/bash -sync y -V -q myqueue -N ${JOB_ID}
+  -o "${STDOUT_FILE}"
+  -e "${STDERR_FILE}"
+  -pe smp ${NPROC}
+  "${CMD}"
+```
+For **pbs**, replace `-sync y` with `-W block=true`, along with any other necessary changes.
