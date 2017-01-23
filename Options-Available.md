@@ -23,17 +23,8 @@ target = assembly
 # (string) "assembly" or "preads"
 # If "preads", then pre-assembly stage is skipped and input is assumed to be preads.
 
-default_conconcurrent_jobs = 8
-# (int) maximum concurrency
-# This applies even to "local" (non-distributed) jobs.
-
-# Use these to override the default concurrency for any section.
-pa_concurrent_jobs = %(default_concurrent_jobs)
-cns_concurrent_jobs = %(default_concurrent_jobs) 
-ovlp_concurrent_jobs = %(default_concurrent_jobs)
-
 job_type = local
-# (string) grid submission system, or "local"
+# (string) grid submission system, or "local" (or for "blocking", see wiki)
 # case-insensitive
 # Supported types include: "sge", "lsf", "pbs", "torque", "slurm", "local"
 
@@ -58,6 +49,19 @@ sge_option_fc =   -pe smp 4
 # pda: daligner on preads (stage-1)
 # pla: las-merging on preads (stage-1)
 # fc:  falcon (stage-2)
+
+# Number of simultaneous qsub jobs
+default_conconcurrent_jobs = 8
+# (int) maximum concurrency
+# This applies even to "local" (non-distributed) jobs.
+
+# Use these to override the default concurrency for any section.
+da_concurrent_jobs = %(default_concurrent_jobs)
+la_concurrent_jobs = %(default_concurrent_jobs)
+cns_concurrent_jobs = %(default_concurrent_jobs) 
+pda_concurrent_jobs = %(default_concurrent_jobs)
+pla_concurrent_jobs = %(default_concurrent_jobs)
+fc_concurrent_jobs = %(default_concurrent_jobs)
 
 # sub-tool options
 # For specific sub-tool options, try `--help`, search for docs here, or see
