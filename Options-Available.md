@@ -126,7 +126,9 @@ use_tmpdir = false
 ## Job-distribution in "blocking" mode
 Many sites have problems with filesystem latency. One way around that is to use "blocking" qsub calls, so the end-of-job is implied by the finishing of the system call, rather than by polling the filesystem.
 
-This will differ for different job-distribution systems. For **qsub**, use `-sync y` for blocking-mode:
+Note that the sge_option strings are ignored when you use the "blocking" process-watcher. (And note that, for now, all jobs use the same NPROC, but we will address that soon if people are actually using blocking-mode successfully.) You should still adjust XX_concurrent_jobs as needed.
+
+The exact call will differ for different job-distribution systems. For **qsub**, use `-sync y` for blocking-mode:
 ```ini
 [General]
 use_tmpdir = true  # still recommended
@@ -139,3 +141,5 @@ job_queue =  qsub -S /bin/bash -sync y -V -q myqueue -N ${JOB_ID}
   "${CMD}"
 ```
 For **pbs**, replace `-sync y` with `-W block=true`, along with any other necessary changes.
+
+For "blocking" mode in a local machine, use `job_queue=bash -C ${CMD}`, and be sure that your machine has at least as many processors as your `XX_concurrent_jobs` settings.
