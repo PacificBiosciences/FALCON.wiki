@@ -87,6 +87,11 @@ falcon_sense_option = ...
 falcon_sense_skip_contained = false
 # Causes '-s' to be passed to `LA4Falcon`. Rarely needed.
 
+la4falcon_preload = true/false
+# Passes `-P` to LA4Falcon, which causes it to load all reads into memory.
+# On slow filesystems, this can make a huge difference because of random-access,
+# but it will dramatically increase the memory requirement for the consensus stage.
+
 ovlp_DBsplit_option = -s50 -a
 # Passed to `DBsplit` during overlap stage.
 
