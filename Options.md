@@ -1,4 +1,4 @@
-For an explanation of individual options, see [[FALCON Manual|Manual]]. Also see [[|Options-Available]]. 
+For an explanation of individual options, see [[FALCON Manual|Manual]]. Also see [[Options-Available]]. 
 
 ## Setting options
 ### In .cfg file
