@@ -9,18 +9,28 @@ First, you can use either `.cfg` or `.json` for configuration.
 You should be able to quite, alter any of these, and resume to see the new values take effect.
 (This was a long-standing request from David Gordon.)
 
-The `pypeflow` section should have the basics, and any defaults. Your have several choices.
+The `job.defaults` section should have the basics, and any defaults. Your have several choices.
+
+### Concurrency
+```ini
+[job.defaults]
+njobs = 32
+
+[job.step.cns]
+njobs = 8
+```
+That would allow up to 32 simultaneous jobs in most steps, but only 8 during falcon-consensus.
 
 ### Blocking calls
 This is simplest, and the first thing you should ever try:
 ```ini
-[pypeflow]
+[job.defaults]
 pwatcher_type = blocking
 submit = /bin/bash -c "${JOB_SCRIPT}"
 ```
 If you want to separate stderr/stdout into each task-dir, for isolated debugging:
 ```ini
-[pypeflow]
+[job.defaults]
 pwatcher_type = blocking
 submit = /bin/bash -c "${JOB_SCRIPT}" > "${JOB_STDOUT}" 2> "${JOB_STDERR}"
 ```
@@ -29,7 +39,7 @@ Note that there is no `&`; these are foreground processes. Each will block the t
 It is easy to construct such a string for your own job-submission system, as long as the system
 provides a way to do "blocking" calls. E.g. SGE uses `-sync y` (and `-V` to pass the shell environment):
 ```ini
-[pypeflow]
+[job.defaults]
 pwatcher_type = blocking
 submit = qsub -S /bin/bash -sync y -V  \
   -q ${JOB_QUEUE}     \
@@ -53,7 +63,7 @@ By convention, we use `JOB_*` for most variables. However, `NPROC` and `MB` are 
 
 You can provide default values for any of the substitutuion variables. (You can even define your own, but please use all-upper case.) And you can override these in the step-specific sections.
 ```ini
-[pypeflow.step.cns]
+[job.step.cns]
 NPROC = 24
 MB = 2000
 ```
@@ -74,13 +84,15 @@ This is a bit more convenient because we provide useful defaults for varies job-
 (We cannot do this generically because each system has a different way of "killing" a job early.)
 
 ```ini
-[pypeflow]
+[job.defaults]
 pwatcher_type = fs_based
-job_type = sge # lsf/pbs/slurm/torque/etc?
+job_type = sge # choices: local/sge/lsf/pbs/slurm/torque/etc?
+JOB_QUEUE = myqueue
 ```
+
 ### File-system polling on your local machine
 ```ini
-[pypeflow]
+[job.defaults]
 pwatcher_type = fs_based
 job_type = local
 ```
@@ -91,14 +103,26 @@ It uses `&` to put simple processes into the background.
 If you do not like our `submit` and `kill` strings, you can provide your own in `[job.defaults]`.
 Variables substitutions are the same as for the *blocking pwatcher* (above).
 ```ini
-[pypeflow]
-submit = qsub -S /bin/bash --special-flags -N ${JOB_NAME} "${JOB_SCRIPT}" 
+[job.defaults]
+submit = qsub -S /bin/bash --special-flags -q myqueue -N ${JOB_NAME} "${JOB_SCRIPT}" 
 kill = qdel -j ${JOB_NAME}
 ```
 It's tricky. And we don't yet have a dry-run mode. But it lets you do whatever you want.
 
+Note: We do not yet have a way to learn the job-number from the submission command, so
+job-killing is subject to name-collisions. This is one reason why the "blocking" calls
+are easier to support.
+
 ## Old-style config
 In the past, you would specify overrides for each section.
+### Concurrency
+```ini
+[General]
+default_concurrent_jobs = 32
+cns_concurrent_jobs = 8
+```
+That would allow up to 32 simultaneous jobs in most steps, but only 8 during falcon-consensus.
+## Job-submission
 ```ini
 [General]
 job_queue = mydefaultqueue
