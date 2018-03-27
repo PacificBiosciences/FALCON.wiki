@@ -25,12 +25,20 @@ This is simplest, and the first thing you should ever try:
 [job.defaults]
 pwatcher_type = blocking
 submit = /bin/bash -c "${JOB_SCRIPT}"
+
+[General]
+pwatcher_type = blocking
+# Because of a bug, this is needed in the "General" section, but soon
+# it will work from the "job.defaults" too, which is preferred.
 ```
 If you want to separate stderr/stdout into each task-dir, for isolated debugging:
 ```ini
 [job.defaults]
 pwatcher_type = blocking
 submit = /bin/bash -c "${JOB_SCRIPT}" > "${JOB_STDOUT}" 2> "${JOB_STDERR}"
+
+[General]
+pwatcher_type = blocking
 ```
 Note that there is no `&`; these are foreground processes. Each will block the thread which calls one.
 
