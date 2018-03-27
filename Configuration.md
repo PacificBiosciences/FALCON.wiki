@@ -78,7 +78,7 @@ For other examples, see [pypeFLOW configuration](https://github.com/PacificBiosc
 ### File-system polling
 This is fairly normal. We submit jobs somehow, and we poll the filesystem to learn when each job is done.
 
-This is a bit more convenient because we provide useful defaults for varies job-submission systems.
+This is a bit more convenient because we provide useful defaults for various job-submission systems.
 (We cannot do this generically because each system has a different way of "killing" a job early.)
 
 ```ini
@@ -99,7 +99,7 @@ It uses `&` to put simple processes into the background.
 
 ### File-system polling with flexible calls
 If you do not like our `submit` and `kill` strings, you can provide your own in `[job.defaults]`.
-Variables substitutions are the same as for the *blocking pwatcher* (above).
+Variable substitutions are the same as for the *blocking pwatcher* (above).
 ```ini
 [job.defaults]
 submit = qsub -S /bin/bash --special-flags -q myqueue -N ${JOB_NAME} "${JOB_SCRIPT}" 
