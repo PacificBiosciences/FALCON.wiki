@@ -5,7 +5,7 @@
 * [[Setup:-Installation-and-Environment]]
 * [[Setup:-Running]]
 * [[Setup:-Complete-example]]
-* https://github.com/PacificBiosciences/FALCON/wiki/Configuration
+* [[Configuration]]
 
 ## Getting help
 
