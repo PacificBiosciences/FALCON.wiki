@@ -1,5 +1,3 @@
-**WORK IN PROGRESS** -- should be ready Monday.
-
 # Falcon/pypeflow job-submission configuration
 First, you can use either `.cfg` or `.json` for configuration.
 
