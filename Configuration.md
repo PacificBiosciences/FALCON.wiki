@@ -53,7 +53,6 @@ submit = qsub -S /bin/bash -sync y -V  \
   -o "${JOB_STDOUT}" \
   -e "${JOB_STDERR}" \
   -pe smp ${NPROC}    \
-  -l h_vmem=${MB}M    \
   "${JOB_SCRIPT}"
 
 JOB_QUEUE = myqueue
@@ -68,6 +67,9 @@ By convention, we use `JOB_*` for most variables. However, `NPROC` and `MB` are 
 * (Some older aliases are also supported.)
 
 You can provide default values for any of the substitutuion variables. (You can even define your own, but please use all-upper case.) And you can override these in the step-specific sections.
+
+(Btw, we have had trouble with `-l h_vmem=${MB}M`.)
+
 ```ini
 [job.step.cns]
 NPROC = 24
