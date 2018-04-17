@@ -1,5 +1,5 @@
 # Falcon/pypeflow job-submission configuration
-First, you can use either `.cfg` or `.json` for configuration.
+First, you can use either `.cfg` or `.json` for configuration. Keys and section-names are *case-sensitive*. (Before April 2018, they were case-insensitive.)
 
 ## New-style config
 **pypeflow-2.0.0** offers a new, more flexible way to configure job-submission via pypeflow.
