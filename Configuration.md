@@ -76,12 +76,12 @@ NPROC = 24
 MB = 2000
 ```
 Currently, the falcon "steps" are:
-* `da`
-* `la`
-* `cns`
-* `pda`
-* `pla`
-* `asm` (aka `fc`)
+* `job.step.da`
+* `job.step.la`
+* `job.step.cns`
+* `job.step.pda`
+* `job.step.pla`
+* `job.step.asm` (aka `job.step.fc`)
 
 For other examples, see [pypeFLOW configuration](https://github.com/PacificBiosciences/pypeFLOW/wiki/configuration).
 
