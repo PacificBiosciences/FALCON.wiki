@@ -157,4 +157,6 @@ reserved for it. Otherwise, it could use whatever it wants. So hard-coded number
 Also, it is far more flexible. You can set your own submission string, and you can pass-along
 whatever extra variables you need.
 
-See also: https://github.com/PacificBiosciences/pypeFLOW/wiki/configuration
+See also:
+* https://github.com/PacificBiosciences/pypeFLOW/wiki/configuration -- for general pypeflow configuration
+* https://github.com/PacificBiosciences/FALCON/wiki/Options-Available -- for Falcon-specific configuration
