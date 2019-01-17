@@ -76,6 +76,7 @@ NPROC = 24
 MB = 2000
 ```
 Currently, the falcon "steps" are:
+* `job.step.dust`
 * `job.step.da`
 * `job.step.la`
 * `job.step.cns`
