@@ -34,6 +34,15 @@ pa_fasta_filter_option
 # Passed to `falcon_kit.mains.fasta_filter`, which runs before DBsplit.
 # For details: python -m falcon_kit.mains.fasta_filter --help
 
+pa_subsample_coverage = 0
+# If genome_size is specified, input data can be subsampled to a specified coverage.
+
+pa_subsample_strategy = random
+# Either: `random` or `longest`
+
+pa_subsample_random_seed = 12345
+# Randomization seed for subsampling and reproducibility. If `0`, current time will be used (in this case not reproducible).
+
 pa_DBsplit_option = -x250 -s500 -a
 # Passed to `DBsplit` during pre-assembly stage.
 
