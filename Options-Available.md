@@ -35,7 +35,7 @@ pa_fasta_filter_option
 # For details: python -m falcon_kit.mains.fasta_filter --help
 
 pa_subsample_coverage = 0
-# If genome_size is specified, input data can be subsampled to a specified coverage.
+# If `> 0` and if genome_size is specified, input data will be subsampled to a specified coverage. Unlike `seed_coverage` threshold, reads that were not subsampled will not enter the DAZZ_DB for overlapping or downstream stages.
 
 pa_subsample_strategy = random
 # Either: `random` or `longest`
